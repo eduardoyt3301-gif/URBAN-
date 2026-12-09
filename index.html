@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban - Movilidad Inteligente y Transporte</title>
+    <link rel="stylesheet" href="urban-estilos.css">
+</head>
+<body>
 
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-badge">U</span>
+            <h1>Urban</h1>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <button class="nav-btn active" data-target="reserva">Reserva de Transporte</button>
+            <button class="nav-btn" data-target="ubicacion">Ubicación en Tiempo Real</button>
+            <button class="nav-btn" data-target="rutas">Nuevas Rutas</button>
+            <button class="nav-btn" data-target="automatizados">Mecanismos Automatizados</button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- PRIMER NIVEL 1: RESERVA DE TRANSPORTE -->
+        <section id="reserva" class="seccion active">
+            <div class="seccion-header">
+                <h2>Reserva de Transporte</h2>
+                <span class="badge-azul">Selección y Entorno</span>
+            </div>
+
+            <div class="grid-dos-columnas">
+                <!-- SEGUNDO NIVEL: ELEGIR EL TRANSPORTE -->
+                <div class="card">
+                    <h3>Elige tu Transporte</h3>
+                    <div class="lista-transportes" id="listaTransportes">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <!-- SEGUNDO NIVEL: UBICACIÓN, PARADERO Y ENTORNO DEL TRANSPORTE ELEGIDO -->
+                <div class="card">
+                    <h3>Ubicación, Paradero y Entorno</h3>
+                    <div id="detalleEntornoTransporte" class="entorno-box">
+                        <!-- Generado dinámicamente por JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRIMER NIVEL 2: UBICACIÓN EN TIEMPO REAL (A BORDO) -->
+        <section id="ubicacion" class="seccion">
+            <div class="seccion-header">
+                <h2>Ubicación en Tiempo Real</h2>
+                <span class="badge-rojo" id="badgeAbordo">● En recorrido activo</span>
+            </div>
+
+            <div class="card">
+                <div class="recorrido-top">
+                    <div>
+                        <h3 id="tituloTransporteAbordo">A bordo de: Línea Express U-10</h3>
+                        <p class="subtexto" id="tramoActualTexto">Tramo: Paradero Central ➔ Terminal Norte</p>
+                    </div>
+                    <div class="eta-box">
+                        <span>Llegada estimada</span>
+                        <strong id="tiempoLlegada">14 min</strong>
+                    </div>
+                </div>
+
+                <!-- SEGUNDO NIVEL: VER EL RECORRIDO EN TIEMPO REAL -->
+                <div class="mapa-recorrido">
+                    <div class="linea-base"></div>
+                    <div class="linea-progreso" id="lineaProgreso" style="width: 35%;"></div>
+
+                    <div class="punto-mapa origen" style="left: 10%;">
+                        <span class="punto-dot"></span>
+                        <small>Origen</small>
+                    </div>
+                    <div class="punto-mapa intermedio" style="left: 45%;">
+                        <span class="punto-dot"></span>
+                        <small>Estación Plaza</small>
+                    </div>
+                    <div class="punto-mapa intermedio" style="left: 72%;">
+                        <span class="punto-dot"></span>
+                        <small>Av. Principal</small>
+                    </div>
+                    <div class="punto-mapa destino" style="left: 92%;">
+                        <span class="punto-dot"></span>
+                        <small>Destino</small>
+                    </div>
+
+                    <div class="vehiculo-vivo" id="vehiculoVivo" style="left: 35%;">
+                        🚌 Tú estás aquí
+                    </div>
+                </div>
+
+                <div class="recorrido-controles">
+                    <span id="velocidadTexto">Velocidad actual: <strong>42 km/h</strong> | Próxima parada: <strong>Estación Plaza</strong></span>
+                    <button id="btnAvanzarRecorrido" class="btn-azul">Simular Avance del Viaje</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRIMER NIVEL 3: NUEVAS RUTAS (AHORRO DE TIEMPO Y DINERO) -->
+        <section id="rutas" class="seccion">
+            <div class="seccion-header">
+                <h2>Nuevas Rutas Optimizadas</h2>
+                <span class="badge-azul">Ahorro de Tiempo y Dinero</span>
+            </div>
+
+            <!-- SEGUNDO NIVEL: COLOCAR TRAMO Y VER RUTAS ALTERNATIVAS -->
+            <div class="grid-rutas">
+                <div class="card">
+                    <h3>Calcular Ruta por Tramo</h3>
+                    <form id="formNuevaRuta" class="formulario">
+                        <div class="form-group">
+                            <label for="origenRuta">Punto de Partida (Origen)</label>
+                            <input type="text" id="origenRuta" placeholder="Ej: Av. Arequipa / Paradero Sur" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="destinoRuta">Punto de Llegada (Destino)</label>
+                            <input type="text" id="destinoRuta" placeholder="Ej: Centro Financiero / Miraflores" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prioridadRuta">Prioridad del Tramo</label>
+                            <select id="prioridadRuta">
+                                <option value="equilibrado">Ahorrar Tiempo y Dinero</option>
+                                <option value="tiempo">Menor Tiempo Posible</option>
+                                <option value="dinero">Menor Tarifa Posible</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-rojo">Buscar Rutas Inteligentes</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Rutas Recomendadas para tu Tramo</h3>
+                    <div id="resultadosRutas" class="lista-rutas">
+                        <!-- Resultados generados por JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRIMER NIVEL 4: MECANISMOS AUTOMATIZADOS -->
+        <section id="automatizados" class="seccion">
+            <div class="seccion-header">
+                <h2>Mecanismos Automatizados</h2>
+                <span class="badge-rojo">IA Predictiva Activa</span>
+            </div>
+
+            <!-- SEGUNDO NIVEL: ANTICIPAR RETRASOS, MODIFICAR O RECHAZAR SUGERENCIAS -->
+            <div class="card">
+                <div class="auto-header">
+                    <h3>Anticipación de Retrasos y Sugerencias del Sistema</h3>
+                    <button id="btnGenerarSugerencia" class="btn-azul-outline">+ Simular Nueva Alerta</button>
+                </div>
+                <p class="subtexto">El sistema analiza el tráfico y te permite aceptar, modificar o rechazar desvíos automáticos antes de que afecten tu viaje.</p>
+
+                <div id="listaSugerencias" class="lista-sugerencias">
+                    <!-- Sugerencias generadas por JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL PARA MODIFICAR SUGERENCIA -->
+    <div id="modalModificar" class="modal oculto">
+        <div class="modal-contenido">
+            <h3>Modificar Sugerencia Automática</h3>
+            <p id="modalTextoOriginal" class="subtexto"></p>
+            <div class="form-group">
+                <label for="nuevoParametroSugerencia">Selecciona tu ajuste preferido:</label>
+                <select id="nuevoParametroSugerencia">
+                    <option value="Salir 10 minutos antes manteniendo ruta original">Salir 10 minutos antes manteniendo ruta original</option>
+                    <option value="Cambiar a Corredor Azul (Tarifa estándar)">Cambiar a Corredor Azul (Tarifa estándar)</option>
+                    <option value="Tomar ruta alterna solo hasta estación intermedia">Tomar ruta alterna solo hasta estación intermedia</option>
+                </select>
+            </div>
+            <div class="modal-botones">
+                <button id="btnGuardarModificacion" class="btn-azul">Guardar Cambio</button>
+                <button id="btnCerrarModal" class="btn-secundario">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="urban-app.js"></script>
+</body>
+</html>
