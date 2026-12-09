@@ -1,0 +1,640 @@
+:root {
+    --blanco: #ffffff;
+    --blanco-fondo: #f8fafc;
+    --azul: #0f3d7a;
+    --azul-claro: #e8f0fe;
+    --azul-hover: #0a2a54;
+    --rojo: #dc2626;
+    --rojo-claro: #fee2e2;
+    --rojo-hover: #b91c1c;
+    --texto: #1e293b;
+    --texto-suave: #64748b;
+    --borde: #dbe3ee;
+    --sombra: 0 4px 14px rgba(15, 61, 122, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--blanco-fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+/* NAVBAR (BLANCO PRIMARIO, AZUL SECUNDARIO, ROJO ACENTO) */
+.navbar {
+    background-color: var(--blanco);
+    border-bottom: 3px solid var(--azul);
+    padding: 0.85rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.logo-badge {
+    background-color: var(--rojo);
+    color: var(--blanco);
+    font-weight: 800;
+    font-size: 1.2rem;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.logo h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--azul);
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--azul);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background-color: var(--azul-claro);
+}
+
+.nav-btn.active {
+    background-color: var(--azul);
+    color: var(--blanco);
+    border-bottom: 3px solid var(--rojo);
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--azul);
+    border: none;
+    color: var(--blanco);
+    font-size: 1.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CONTENEDOR Y SECCIONES */
+.container {
+    max-width: 1220px;
+    margin: 1.6rem auto;
+    padding: 0 1rem;
+}
+
+.seccion {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.seccion.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.seccion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--borde);
+}
+
+.seccion-header h2 {
+    color: var(--azul);
+    font-size: 1.5rem;
+}
+
+.badge-azul {
+    background-color: var(--azul-claro);
+    color: var(--azul);
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.badge-rojo {
+    background-color: var(--rojo-claro);
+    color: var(--rojo);
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* TARJETAS Y GRIDS */
+.card {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+    margin-bottom: 1.5rem;
+}
+
+.card h3 {
+    color: var(--azul);
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+}
+
+.subtexto {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.grid-dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.5rem;
+}
+
+.grid-rutas {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 1.5rem;
+}
+
+/* PARTE 1: RESERVA Y ENTORNO */
+.lista-transportes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.transporte-card {
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: var(--blanco);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.transporte-card:hover {
+    border-color: var(--azul);
+}
+
+.transporte-card.seleccionado {
+    border-color: var(--azul);
+    background-color: var(--azul-claro);
+    border-left: 6px solid var(--rojo);
+}
+
+.transporte-info h4 {
+    color: var(--azul);
+    font-size: 1.05rem;
+}
+
+.transporte-info p {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.precio-tag {
+    background-color: var(--azul);
+    color: var(--blanco);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.entorno-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+    margin: 1rem 0;
+}
+
+.entorno-dato {
+    background-color: var(--blanco-fondo);
+    border: 1px solid var(--borde);
+    padding: 0.85rem;
+    border-radius: 8px;
+}
+
+.entorno-dato span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.entorno-dato strong {
+    color: var(--azul);
+    font-size: 0.98rem;
+}
+
+.alerta-reserva-ok {
+    margin-top: 1rem;
+    padding: 0.85rem;
+    background-color: var(--azul-claro);
+    border-left: 4px solid var(--azul);
+    color: var(--azul);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* PARTE 2: UBICACIÓN EN TIEMPO REAL */
+.recorrido-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.eta-box {
+    background-color: var(--rojo);
+    color: var(--blanco);
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.eta-box span {
+    display: block;
+    font-size: 0.75rem;
+}
+
+.eta-box strong {
+    font-size: 1.3rem;
+}
+
+.mapa-recorrido {
+    position: relative;
+    height: 190px;
+    background-color: var(--blanco-fondo);
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+}
+
+.linea-base {
+    position: absolute;
+    top: 55%;
+    left: 10%;
+    right: 8%;
+    height: 6px;
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+.linea-progreso {
+    position: absolute;
+    top: 55%;
+    left: 10%;
+    height: 6px;
+    background-color: var(--azul);
+    border-radius: 4px;
+    transition: width 0.6s ease;
+}
+
+.punto-mapa {
+    position: absolute;
+    top: 52%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.punto-dot {
+    display: block;
+    width: 14px;
+    height: 14px;
+    background-color: var(--blanco);
+    border: 3px solid var(--azul);
+    border-radius: 50%;
+    margin: 0 auto 4px;
+}
+
+.punto-mapa.destino .punto-dot {
+    border-color: var(--rojo);
+}
+
+.punto-mapa small {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--texto);
+    white-space: nowrap;
+}
+
+.vehiculo-vivo {
+    position: absolute;
+    top: 22%;
+    transform: translateX(-50%);
+    background-color: var(--rojo);
+    color: var(--blanco);
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+    transition: left 0.6s ease;
+    white-space: nowrap;
+}
+
+.recorrido-controles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* PARTE 3: NUEVAS RUTAS */
+.formulario .form-group {
+    margin-bottom: 1rem;
+}
+
+.formulario label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 0.35rem;
+}
+
+.formulario input,
+.formulario select {
+    width: 100%;
+    padding: 0.72rem;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: var(--blanco);
+}
+
+.lista-rutas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.ruta-opcion {
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--azul);
+    border-radius: 8px;
+    padding: 1rem;
+    background-color: var(--blanco-fondo);
+}
+
+.ruta-opcion.destacada {
+    border-left-color: var(--rojo);
+    background-color: var(--blanco);
+}
+
+.ruta-opcion-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.ahorro-badges {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.tag-ahorro {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    background-color: var(--azul-claro);
+    color: var(--azul);
+}
+
+.tag-ahorro.rojo {
+    background-color: var(--rojo-claro);
+    color: var(--rojo);
+}
+
+/* PARTE 4: MECANISMOS AUTOMATIZADOS */
+.auto-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.lista-sugerencias {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sugerencia-card {
+    border: 1px solid var(--borde);
+    border-left: 5px solid var(--rojo);
+    border-radius: 10px;
+    padding: 1.1rem;
+    background-color: var(--blanco);
+}
+
+.sugerencia-card.aceptada {
+    border-left-color: var(--azul);
+    background-color: var(--azul-claro);
+}
+
+.sugerencia-card.rechazada {
+    opacity: 0.6;
+    border-left-color: #94a3b8;
+}
+
+.sugerencia-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+    gap: 0.5rem;
+}
+
+.sugerencia-acciones {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+    flex-wrap: wrap;
+}
+
+/* BOTONES */
+.btn-azul {
+    background-color: var(--azul);
+    color: var(--blanco);
+    border: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-azul:hover {
+    background-color: var(--azul-hover);
+}
+
+.btn-rojo {
+    width: 100%;
+    background-color: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-rojo:hover {
+    background-color: var(--rojo-hover);
+}
+
+.btn-azul-outline {
+    background-color: var(--blanco);
+    color: var(--azul);
+    border: 2px solid var(--azul);
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-secundario {
+    background-color: #e2e8f0;
+    color: var(--texto);
+    border: none;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-rechazar {
+    background-color: var(--rojo-claro);
+    color: var(--rojo);
+    border: none;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 61, 122, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    z-index: 2000;
+}
+
+.modal.oculto {
+    display: none;
+}
+
+.modal-contenido {
+    background: var(--blanco);
+    padding: 1.5rem;
+    border-radius: 12px;
+    max-width: 460px;
+    width: 100%;
+    border-top: 5px solid var(--rojo);
+}
+
+.modal-botones {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 1rem;
+    justify-content: flex-end;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .grid-dos-columnas,
+    .grid-rutas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--blanco);
+        padding: 1rem;
+        border-bottom: 3px solid var(--azul);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-btn {
+        width: 100%;
+        text-align: left;
+    }
+
+    .entorno-grid {
+        grid-template-columns: 1fr;
+    }
+}
